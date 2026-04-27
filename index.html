@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - School Portal</title>
+    <style>
+        
+         *{
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            background-image:url(https://i.pinimg.com/736x/07/37/62/073762fa00b4d2e49d92577a20ddb129.jpg) ;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;}
+        
+
+        
+        .login-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 400px;
+            padding: 40px 35px;
+            border-radius: 50px;
+            box-shadow: 0 15px 35px rgb(255, 195, 195);
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        
+        .logo-container img {
+            width: 90px;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            color: #ff84ca;
+            font-size: 50px;
+            font-weight: 600;
+            margin: 10px 0 20px 0;
+        }
+
+        
+        #status-msg {
+            font-size: 14px;
+            margin-bottom: 15px;
+            min-height: 20px;
+            font-weight: 500;
+            color: #b85d5d;
+        }
+
+        
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: hsl(66, 100%, 80%);
+            color: #ffd1d1;
+            padding: 2px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            background: #b4e4ff;
+            border: none;
+            border-radius: 30px;
+            text-align: center;
+            font-size: 15px;
+            color: #9dffff;
+            outline: none;
+            transition: background 0.3s;
+        }
+
+        .input-group input:disabled {
+            background: #ffa4dc;
+            cursor: not-allowed;
+        }
+
+        
+        .toggle-section {
+            display: flex;
+            align-items: flex-start;
+            text-align: left;
+            margin: 20px 0 30px 10px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 22px;
+            margin-top: 3px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px; width: 16px;
+            left: 3px; bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: #dc9aff; }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        .toggle-text {
+            margin-left: 12px;
+        }
+
+        .stay-logged {
+            font-size: 15px;
+            color: #555;
+            display: block;
+        }
+
+        .session-info {
+            font-size: 12px;
+            color: #ffacf7;
+            margin: 2px 0 0 0;
+            font-style: italic;
+        }
+
+        
+        .action-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .btn-login {
+            background-color: #ff83ec;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgb(255, 147, 181);
+        }
+
+        .btn-login:disabled {
+            background-color: #cbd2d6;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-cancel {
+            background: none;
+            border: none;
+            color: #444;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        
+        .footer {
+            border-top: 1px solid #e0e0e0;
+            padding-top: 15px;
+        }
+
+        .footer a {
+            color: #888;
+            font-size: 14px;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="logo-container">
+            <img src="https://i.pinimg.com/736x/59/06/ac/5906ace78cf1f01393cebed80a0ddfc1.jpg" alt="Education Logo">
+        </div>
+
+        <h1>Login</h1>
+
+        <div id="status-msg"></div>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Enter here" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="********" required>
+            </div>
+
+            <div class="toggle-section">
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+                <div class="toggle-text">
+                    <span class="stay-logged">Stay logged in</span>
+                    <p class="session-info">Your session will stay active on this device.</p>
+                </div>
+            </div>
+
+            <div class="action-row">
+                <button type="submit" id="loginBtn" class="btn-login">Login</button>
+                <button type="button" class="btn-cancel" onclick="window.location.reload()">Cancel</button>
+            </div>
+        </form>
+
+        <div class="footer">
+            <a id="forgotBtn">Forgot username / password?</a>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const CORRECT_PASSWORD = "idontwanttodothis"; 
+        let attempts = 0;
+        const maxAttempts = 3;
+        const lockoutTime = 30; 
+        let isLocked = false;
+
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const statusMsg = document.getElementById('status-msg');
+        const passInput = document.getElementById('password');
+        const userInput = document.getElementById('username');
+        const forgotBtn = document.getElementById('forgotBtn');
+
+        // Handle Login
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (passInput.value === CORRECT_PASSWORD) {
+                statusMsg.style.color = "green";
+                statusMsg.innerText = "Access Granted! Welcome back.";
+                attempts = 0;
+            } else {
+                attempts++;
+                if (attempts >= maxAttempts) {
+                    startLockout();
+                } else {
+                    statusMsg.style.color = "#ff4d4d";
+                    statusMsg.innerText = `Invalid password. ${maxAttempts - attempts} attempts left.`;
+                }
+            }
+        });
+
+        // Handle Forgot Password Alert
+        forgotBtn.addEventListener('click', function() {
+            if (isLocked) {
+                statusMsg.innerText = "Security lock active. Please wait.";
+                return;
+            }
+            // The requested popup
+            alert("Your password is: " + CORRECT_PASSWORD);
+        });
+
+        function startLockout() {
+            isLocked = true;
+            let secondsLeft = lockoutTime;
+            loginBtn.disabled = true;
+            passInput.disabled = true;
+            userInput.disabled = true;
+            statusMsg.style.color = "#ff4d4d";
+
+            const timer = setInterval(() => {
+                statusMsg.innerText = `Too many failed attempts. Wait ${secondsLeft}s`;
+                secondsLeft--;
+
+                if (secondsLeft < 0) {
+                    clearInterval(timer);
+                    loginBtn.disabled = false;
+                    passInput.disabled = false;
+                    userInput.disabled = false;
+                    isLocked = false;
+                    statusMsg.innerText = "You can try again now.";
+                    statusMsg.style.color = "#71bdff";
+                    attempts = 0; 
+                }
+            }, 1000);
+        }
+    </script>
+
+</body>
+</html>
